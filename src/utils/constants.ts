@@ -2,6 +2,12 @@ import { HiOutlineChatBubbleLeftRight, HiOutlineDocumentText, HiOutlineTruck } f
 import { FaFacebookF, FaInstagram, FaTiktok, FaWhatsapp } from "react-icons/fa6";
 import { HiOutlineClock, HiOutlineLocationMarker, HiOutlineMail } from "react-icons/hi";
 
+// Fuente única del número (formato wa.me: código de país + número, sin "+" ni espacios)
+export const WHATSAPP_NUMBER = "525658189705";
+export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}`;
+// "+52 56 5818 9705"
+const WHATSAPP_DISPLAY = `+${WHATSAPP_NUMBER.slice(0, 2)} ${WHATSAPP_NUMBER.slice(2, 4)} ${WHATSAPP_NUMBER.slice(4, 8)} ${WHATSAPP_NUMBER.slice(8)}`;
+
 export const SITE = {
     name: "CNC Manufacturing",
     url: "https://cncmanufacturingmx.com/",
@@ -21,8 +27,7 @@ export const SITE = {
 export const BUSINESS = {
     legalName: "CNC Manufacturing · Industrial Design",
     email: "cncmanstudio.ventas@gmail.com",
-    phone: "+523331573952",
-    whatsapp: "523331573952",
+    phone: `+${WHATSAPP_NUMBER}`,
     address: {
         street: "Libertad 1597, Col. Agua Blanca Sur",
         locality: "Zapopan",
@@ -183,15 +188,13 @@ export const GALERY_ITEMS = [
     { img: "/media/15.webp", alt: "Cuatro charolas de madera en forma de corazón recién maquinadas", tag: "Router CNC", w: 900, h: 1600 },
 ]
 
-export const WHATSAPP_NUMBER = "523331573952";
-
 export const CONTACT_LINKS = [
     {
-        href: "https://wa.me/523331573952",
+        href: WHATSAPP_URL,
         external: true,
         icon: FaWhatsapp,
         label: "Teléfono / WhatsApp",
-        value: "+52 33 3157 3952",
+        value: WHATSAPP_DISPLAY,
     },
     {
         href: "mailto:cncmanstudio.ventas@gmail.com",

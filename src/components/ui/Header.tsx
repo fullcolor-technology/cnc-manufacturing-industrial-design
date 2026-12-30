@@ -7,7 +7,7 @@ import { useHeader } from "@/hooks/useHeader"
 import { FaWhatsapp } from "react-icons/fa6";
 import { primaryButton } from "@/utils/styles/button"
 import { TextLogo } from "./TextLogo"
-import { NAV_LINKS } from "@/utils/constants"
+import { NAV_LINKS, WHATSAPP_URL } from "@/utils/constants"
 
 export const Header = () => {
     const { menuVisible, scrolled, activeSection, hamburgerRef, actions } = useHeader()
@@ -64,13 +64,15 @@ export const Header = () => {
 
                 <div className="flex items-center justify-end shrink-0">
                     <div className="hidden lg:flex">
-                        <Link
-                            href="#contacto"
+                        <a
+                            href={WHATSAPP_URL}
+                            target="_blank"
+                            rel="noopener noreferrer"
                             className={`${primaryButton} text-xs! xl:text-sm! flex items-center gap-2.5`}
                         >
                             <FaWhatsapp className="w-3.5 h-3.5 xl:w-4.5 xl:h-4.5"/>
                             WhatsApp
-                        </Link>
+                        </a>
                     </div>
 
                     <div className="lg:hidden">

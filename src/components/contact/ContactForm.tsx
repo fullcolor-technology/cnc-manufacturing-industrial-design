@@ -8,7 +8,7 @@ import { slideInLeft } from "@/utils/motion";
 import { input, label } from "@/utils/styles/form"
 import { primaryButton } from "@/utils/styles/button"
 import { FaWhatsapp } from "react-icons/fa6"
-import { WHATSAPP_NUMBER } from "@/utils/constants"
+import { WHATSAPP_URL } from "@/utils/constants"
 
 export const ContactForm = () => {
     const { register, handleSubmit, formState: { errors }, reset } = useForm({
@@ -22,7 +22,7 @@ export const ContactForm = () => {
 
         const encodedMessage = encodeURIComponent(`${subject}\n\n${greeting}\n\n${details}`);
 
-        const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`
+        const whatsappUrl = `${WHATSAPP_URL}?text=${encodedMessage}`
 
         window.open(whatsappUrl, "_blank")
 

@@ -4,7 +4,7 @@ import Link from "next/link"
 import { FaWhatsapp } from "react-icons/fa6"
 import { HiOutlineArrowLongRight } from "react-icons/hi2";
 import { primaryButton } from "@/utils/styles/button"
-import { NAV_LINKS } from "@/utils/constants";
+import { NAV_LINKS, WHATSAPP_URL } from "@/utils/constants";
 
 type MobileNavProps = {
     menuVisible: boolean
@@ -67,14 +67,16 @@ export const MobileNav = ({ menuVisible, activeSection, toggleMenu }: MobileNavP
                 </nav>
 
                 <div className="mt-auto flex flex-col gap-5 pt-5 border-t border-[#EDE9DD]/25">
-                    <Link
-                        href="#contacto"
+                    <a
+                        href={WHATSAPP_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         onClick={toggleMenu}
                         className={`${primaryButton} flex w-full items-center justify-center gap-2.5`}
                     >
                         <FaWhatsapp />
                         WhatsApp
-                    </Link>
+                    </a>
 
                     <div className="flex flex-col smallMedium:flex-row gap-5 items-center justify-between font-mono text-[10px] tracking-[0.3em] uppercase text-[#BDAD9E]/75">
                         <span>Fabricación digital · Madera</span>
